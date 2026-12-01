@@ -1,5 +1,3 @@
-import {renderProductsGrid} from '../scripts/amazon.js';
-
 export function getProduct(productId){
     let matchingProduct;
     products.forEach((product)=>{
