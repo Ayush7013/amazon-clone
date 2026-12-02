@@ -5,6 +5,18 @@ import { renderPaymentSummary } from './checkout/paymentSummary.js';
 import {loadProducts, loadProductsFetch} from '../data/products.js';
 import { loadCart } from '../data/cart.js';
 
+async function loadpage(){
+    await loadProductsFetch();
+
+    await new Promise((resolve)=>{
+        loadCart(()=>{
+    });
+});
+    renderOrderSummary();
+    renderPaymentSummary(); 
+}
+loadpage();
+    
 Promise.all([
     loadProductsFetch(),
 
