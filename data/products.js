@@ -55,8 +55,31 @@ const item1 = new Clothing(  {
 
 export let products = [];
 
+export function loadProductsFetch(){ //uses a Promise
+  const promise = fetch('https://supersimplebackend.dev/products')
+    .then((response)=>{
+        return response.json();
+  }).then((prodcutsData)=>{
+        products = prodcutsData.map((productDetails)=>{
+          if(productDetails.type === 'clothing'){
+            return new Clothing(productDetails);
+          }
+            return new Product(productDetails);
+        });
+        console.log('load products');
+        console.log(products);
+    });
+    return promise;
+}
+
+/*
+loadProductsFetch().then(()=>{
+  console.log('next step');
+});
+*/
+
 export function loadProducts(func){
-  const xhr = new XMLHttpRequest();
+  const xhr = new XMLHttpRequest(); //uses a Callback
 
   xhr.addEventListener('load', ()=>{
       products = JSON.parse((xhr.response)).map((productDetails)=>{
